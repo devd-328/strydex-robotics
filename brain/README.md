@@ -17,7 +17,7 @@
 
 ## Other places
 
-- **Static mockup:** [`design/index.html`](../design/index.html). Preview it with `python -m http.server 5173 --directory design`, or use the `design-mockup` launch config.
+- **Static mockups:** [`design/index.html`](../design/index.html) (homepage), [`design/navbar.html`](../design/navbar.html), [`design/trial.html`](../design/trial.html), [`design/clinics.html`](../design/clinics.html). Preview it with `python -m http.server 5173 --directory design`, or use the `design-mockup` launch config.
 - **Live site:** https://www.strydex.tech/
 
 ## Working rules

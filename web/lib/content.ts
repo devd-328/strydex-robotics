@@ -5,13 +5,13 @@ export const IMG = {
   exo: "https://www.strydex.tech/assets/real_exo-CnDejjFI.webp",
 };
 
-// In page order. `joint` = which exoskeleton joint lights up in the full-screen menu.
+// In page order. `id` = homepage section it highlights, `joint` = exoskeleton joint lit in the full-screen menu.
 export const NAV = [
-  { id: "product", label: "Product", joint: "AI_CORE" },
-  { id: "recovery", label: "Recovery", joint: "KNEE_ACTUATOR" },
-  { id: "conditions", label: "Conditions", joint: "HIP_ACTUATOR" },
-  { id: "story", label: "Our Story", joint: "FULL_SYSTEM" },
-  { id: "clinics", label: "For Clinics", joint: "FOOT_SENSORS" },
+  { id: "product", href: "/#product", label: "Product", joint: "AI_CORE" },
+  { id: "recovery", href: "/#recovery", label: "Recovery", joint: "KNEE_ACTUATOR" },
+  { id: "conditions", href: "/#conditions", label: "Conditions", joint: "HIP_ACTUATOR" },
+  { id: "story", href: "/#story", label: "Our Story", joint: "FULL_SYSTEM" },
+  { id: "clinics", href: "/clinics", label: "For Clinics", joint: "FOOT_SENSORS" },
 ] as const;
 
 // Every section the navbar readout can report, in page order.

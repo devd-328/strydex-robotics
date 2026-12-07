@@ -23,7 +23,7 @@ export function Hero() {
             STRYDER-R is an AI-powered exoskeleton that learns each patient&apos;s gait and helps them walk again, safely and in less time.
           </p>
           <div className="ctas fade-up" style={d(0.85)}>
-            <Magnetic><a href="#start" className="btn btn-primary">Book a free trial <span className="arr">→</span></a></Magnetic>
+            <Magnetic><a href="/trial" className="btn btn-primary">Book a free trial <span className="arr">→</span></a></Magnetic>
             <a href="#product" className="btn btn-ghost">See how it works</a>
           </div>
           <div className="hero-meta fade-up" style={d(1)}>

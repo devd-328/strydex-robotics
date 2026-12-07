@@ -1,6 +1,7 @@
 "use client";
 import { animate, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Reveal } from "../motion";
 
 // Session price range and 10–15 patients/month come from the live /subscriptions page.
@@ -20,7 +21,8 @@ function Slider({ id, label, min, max, step, value, set, show }: SliderProps) {
   );
 }
 
-export function Clinics() {
+// Revenue estimator panel, shared by the homepage section and the /clinics page.
+export function RevenueEstimator({ delay = 0.15 }: { delay?: number }) {
   const [pat, setPat] = useState(12), [ses, setSes] = useState(8), [price, setPrice] = useState(2750);
   const sessions = pat * ses, month = sessions * price, year = RAMP.reduce((a, r) => a + r * month, 0);
   const out = useRef<HTMLElement>(null), shown = useRef(month);
@@ -36,6 +38,27 @@ export function Clinics() {
   }, [month, reduce]);
 
   return (
+    <Reveal className="calc" delay={delay}>
+      <div className="calc-head"><span>Revenue estimator</span><span className="mono">PKR</span></div>
+      <Slider id="pat" label="Patients per month" min={5} max={40} step={1} value={pat} set={setPat} show={String(pat)} />
+      <Slider id="ses" label={<>Sessions per patient each month <em className="ph">Confirm</em></>} min={4} max={16} step={1} value={ses} set={setSes} show={String(ses)} />
+      <Slider id="pri" label="Price per enhanced session" min={2000} max={3500} step={250} value={price} set={setPrice} show={`PKR ${fmt(price)}`} />
+      <div className="result" aria-live="polite">
+        <small>Added revenue per month</small>
+        <div className="big"><span>PKR</span><b ref={out} style={{ fontWeight: 500 }}>{fmt(month)}</b></div>
+        <div className="sub"><div><b>{sessions}</b> sessions / month</div><div><b>{fmt(year)}</b> PKR in year one</div></div>
+      </div>
+      <div className="bars" aria-hidden="true">
+        {RAMP.map((r, i) => <i key={i} style={{ height: `${Math.max(2, Math.sqrt((month * r) / MAX) * 100)}%` }} />)}
+      </div>
+      <div className="bars-l" aria-hidden="true"><span>M1</span><span>Ramp-up</span><span>M12</span></div>
+      <p className="calc-note">Illustrative gross estimate before partnership fees. Year one assumes a 4-month ramp-up. Session price range comes from STRYDEX partnership plans. <em className="ph">Fee model</em></p>
+    </Reveal>
+  );
+}
+
+export function Clinics() {
+  return (
     <section className="sec" id="clinics">
       <div className="wrap clinic-grid">
         <Reveal className="clinic-copy">
@@ -47,24 +70,9 @@ export function Clinics() {
             <li>Hands-on training for your therapy team</li>
             <li>A new service your patients can&apos;t get elsewhere</li>
           </ul>
-          <a href="#start" className="btn btn-primary">See partnership plans <span className="arr">→</span></a>
+          <Link href="/clinics" className="btn btn-primary">See partnership plans <span className="arr">→</span></Link>
         </Reveal>
-        <Reveal className="calc" delay={0.15}>
-          <div className="calc-head"><span>Revenue estimator</span><span className="mono">PKR</span></div>
-          <Slider id="pat" label="Patients per month" min={5} max={40} step={1} value={pat} set={setPat} show={String(pat)} />
-          <Slider id="ses" label={<>Sessions per patient each month <em className="ph">Confirm</em></>} min={4} max={16} step={1} value={ses} set={setSes} show={String(ses)} />
-          <Slider id="pri" label="Price per enhanced session" min={2000} max={3500} step={250} value={price} set={setPrice} show={`PKR ${fmt(price)}`} />
-          <div className="result" aria-live="polite">
-            <small>Added revenue per month</small>
-            <div className="big"><span>PKR</span><b ref={out} style={{ fontWeight: 500 }}>{fmt(month)}</b></div>
-            <div className="sub"><div><b>{sessions}</b> sessions / month</div><div><b>{fmt(year)}</b> PKR in year one</div></div>
-          </div>
-          <div className="bars" aria-hidden="true">
-            {RAMP.map((r, i) => <i key={i} style={{ height: `${Math.max(2, Math.sqrt((month * r) / MAX) * 100)}%` }} />)}
-          </div>
-          <div className="bars-l" aria-hidden="true"><span>M1</span><span>Ramp-up</span><span>M12</span></div>
-          <p className="calc-note">Illustrative gross estimate before partnership fees. Year one assumes a 4-month ramp-up. Session price range comes from STRYDEX partnership plans. <em className="ph">Fee model</em></p>
-        </Reveal>
+        <RevenueEstimator />
       </div>
     </section>
   );

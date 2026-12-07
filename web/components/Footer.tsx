@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { CONTACT, IMG } from "@/lib/content";
 
@@ -28,8 +29,8 @@ export function Footer() {
             <img src={IMG.logo} alt="STRYDEX Robotics" width={160} height={26} style={{ height: 26, width: "auto", filter: "brightness(0) invert(1)" }} />
             <p>AI-powered exoskeletons that help people walk again, built in Pakistan and the United Kingdom.</p>
           </div>
-          <div><h4>Explore</h4><ul><li><a href="#product">Product</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#recovery">Recovery</a></li><li><a href="#story">Our Story</a></li></ul></div>
-          <div><h4>Work with us</h4><ul><li><a href="#start">Book a Trial</a></li><li><a href="#clinics">For Clinics</a></li><li><a href="#start">Investors</a></li><li><a href={`mailto:${CONTACT.email}`}>Contact</a></li></ul></div>
+          <div><h4>Explore</h4><ul><li><Link href="/#product">Product</Link></li><li><Link href="/#conditions">Conditions</Link></li><li><Link href="/#recovery">Recovery</Link></li><li><Link href="/#story">Our Story</Link></li></ul></div>
+          <div><h4>Work with us</h4><ul><li><Link href="/trial">Book a Trial</Link></li><li><Link href="/clinics">For Clinics</Link></li><li><a href={`mailto:${CONTACT.email}?subject=Investor%20deck`}>Investors</a></li><li><a href={`mailto:${CONTACT.email}`}>Contact</a></li></ul></div>
           <div><h4>Contact</h4><ul><li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li><li><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></li><li><span>{CONTACT.hq}</span></li></ul></div>
         </div>
         <div className="legal">

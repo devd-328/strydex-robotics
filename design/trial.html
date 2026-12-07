@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Free Trial · STRYDEX (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<style>
+.trial-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start;padding-bottom:110px}
+.aside{position:sticky;top:110px}
+.aside h1{font-size:clamp(40px,5vw,64px);letter-spacing:-1.8px;line-height:1;margin:20px 0 20px}
+.aside h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal-hi),#99F6E4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aside .lead{color:var(--body);max-width:440px}
+.next{list-style:none;margin:40px 0 36px;position:relative}
+.next::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:1px;background:linear-gradient(var(--teal-hi),rgba(45,212,191,.1))}
+.next li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:16px;padding:10px 0}
+.next .n{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(45,212,191,.45);background:var(--canvas);font:500 12px "JetBrains Mono";color:var(--teal-hi);position:relative}
+.next b{display:block;color:var(--ink);font-weight:600}
+.next span{font-size:14px;color:var(--faint)}
+.reach{display:flex;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-size:14px}
+.reach a{display:flex;flex-direction:column;color:var(--ink)}
+.reach a small{font:500 10px "JetBrains Mono";letter-spacing:1px;color:var(--faint);text-transform:uppercase}
+.reach a:hover{color:var(--teal-hi)}
+.safe{display:flex;gap:10px;margin-top:22px;font-size:13px;color:var(--faint)}
+.safe svg{flex:none;color:var(--teal-hi);margin-top:2px}
+
+/* Stepper */
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:34px;list-style:none}
+.stepper li{position:relative;padding-top:16px;font:500 11px "JetBrains Mono";letter-spacing:1px;text-transform:uppercase;color:var(--faint);transition:color .3s}
+.stepper li::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.1)}
+.stepper li::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--teal-hi);box-shadow:0 0 10px var(--teal-hi);transition:width .6s var(--ease)}
+.stepper li b{display:block;font:600 15px "DM Sans";letter-spacing:0;text-transform:none;color:inherit;margin-top:4px}
+.stepper li.done,.stepper li.now{color:var(--ink)}
+.stepper li.done::after,.stepper li.now::after{width:100%}
+.stepper li.now b{color:var(--teal-hi)}
+.step{display:none}
+.step.on{display:block;animation:stepIn .5s var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.step h2{font-size:26px;letter-spacing:-.5px;margin-bottom:6px}
+.step>p{color:var(--faint);font-size:15px;margin-bottom:28px}
+.nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.nav-row .count{font:500 12px "JetBrains Mono";color:var(--faint)}
+.nav-row .btns{display:flex;gap:10px;margin-left:auto}
+.focus .choice span{font-size:13.5px;min-height:40px;padding:8px 14px}
+
+/* Success */
+.done-panel{display:none;text-align:left}
+.done-panel.on{display:block;animation:stepIn .6s var(--ease)}
+.tick{width:64px;height:64px;display:grid;place-items:center;border:1px solid var(--teal-hi);color:var(--teal-hi);box-shadow:0 0 30px rgba(45,212,191,.3);margin-bottom:24px}
+.tick path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .7s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done-panel h2{font-size:30px;margin-bottom:10px}
+.done-panel p{color:var(--faint)}
+.summary{margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.summary div{background:var(--raised);padding:14px 16px}
+.summary small{display:block;font:500 10px "JetBrains Mono";letter-spacing:1px;text-transform:uppercase;color:var(--faint)}
+.summary b{color:var(--ink);font-weight:500}
+@media (max-width:900px){
+  .trial-grid{grid-template-columns:1fr;gap:40px}
+  .aside{position:static}
+  .next{margin:28px 0}
+  .stepper li b{font-size:13px}
+  .nav-row .count{display:none}
+  .nav-row .btns{width:100%}
+  .nav-row .btn{flex:1;padding:0 16px}
+  .summary{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<span class="mock-note">Mockup · not live</span>
+
+<header class="island" aria-label="Site">
+  <a href="index.html" class="logo" aria-label="STRYDEX home"><img src="https://www.strydex.tech/assets/Strydex2-DXC6-aC2.webp" alt="STRYDEX"></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="index.html#product"><i>01</i>Product</a></li>
+    <li><a href="index.html#conditions"><i>02</i>Conditions</a></li>
+    <li><a href="clinics.html"><i>03</i>For Clinics</a></li>
+    <li><a href="index.html#story"><i>04</i>Our Story</a></li>
+    <li><a href="#"><i>05</i>News</a></li>
+  </ul></nav>
+  <span class="here"><i class="dot"></i><b>Book</b> · Free trial</span>
+  <a href="#form" class="btn btn-primary cta" aria-current="page">Book a Trial →</a>
+</header>
+
+<main class="page-hero" style="padding-bottom:0">
+  <div class="wrap trial-grid">
+    <aside class="aside reveal">
+      <div class="crumbs"><a href="index.html">Home</a> / Book a trial</div>
+      <h1>Take your first steps <em>with STRYDER-R</em></h1>
+      <p class="lead">A free trial session with a physiotherapist. Three short steps, about 2 minutes. We'll call you within 24 hours to confirm.</p>
+      <ol class="next">
+        <li><span class="n">01</span><div><b>We call you</b><span>Within 24 hours, to confirm a time and answer your questions.</span></div></li>
+        <li><span class="n">02</span><div><b>Assess &amp; fit</b><span>A physiotherapist checks your needs and fits the exoskeleton.</span></div></li>
+        <li><span class="n">03</span><div><b>Walk with assistance</b><span>STRYDER-R supports each step while you walk.</span></div></li>
+        <li><span class="n">04</span><div><b>Talk about next steps</b><span>You decide, with no obligation, whether to continue.</span></div></li>
+      </ol>
+      <div class="reach">
+        <a href="tel:+923458288723"><small>Call us</small>+92 345 8288723</a>
+        <a href="mailto:hadi@strydex.tech"><small>Email</small>hadi@strydex.tech</a>
+      </div>
+      <p class="safe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>We only use your health details to plan your session. <em class="ph">Privacy policy · Q3</em></span></p>
+    </aside>
+
+    <section class="panel reveal" id="form" aria-labelledby="formTitle">
+      <h2 id="formTitle" class="sr-only">Trial booking form</h2>
+      <ol class="stepper" aria-label="Progress">
+        <li class="now" data-s="0">Step 1<b>You</b></li>
+        <li data-s="1">Step 2<b>Condition</b></li>
+        <li data-s="2">Step 3<b>Scheduling</b></li>
+      </ol>
+
+      <form id="trial" novalidate>
+        <!-- STEP 1 -->
+        <fieldset class="step on" data-step="0">
+          <h2>About you</h2>
+          <p>Tell us who the trial is for and how to reach you.</p>
+          <div class="stack">
+            <div class="field"><span class="lbl">Who is the trial for?</span>
+              <div class="choices" role="radiogroup" aria-label="Who is the trial for?">
+                <label class="choice"><input type="radio" name="for" value="Myself" checked><span>Myself</span></label>
+                <label class="choice"><input type="radio" name="for" value="Someone I care for"><span>Someone I care for</span></label>
+              </div>
+            </div>
+            <div class="field"><label for="name">Patient's full name <b>*</b></label><input class="in" id="name" name="name" autocomplete="name" required><span class="err">Please enter a name.</span></div>
+            <div class="grid2">
+              <div class="field"><label for="phone">Phone <b>*</b></label><input class="in" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+92 300 0000000" required><span class="err">We need a number to call you.</span></div>
+              <div class="field"><label for="email">Email</label><input class="in" id="email" name="email" type="email" autocomplete="email"><span class="hint">Optional</span></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="age">Age <b>*</b></label><input class="in" id="age" name="age" type="number" min="1" max="110" inputmode="numeric" required><span class="err">Please enter an age.</span></div>
+              <div class="field"><label for="gender">Gender <b>*</b></label>
+                <select class="in" id="gender" name="gender" required><option value="">Select…</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select><span class="err">Please choose one.</span></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- STEP 2 -->
+        <fieldset class="step" data-step="1">
+          <h2>Your condition</h2>
+          <p>This helps the physiotherapist prepare. Share only what you're comfortable with.</p>
+          <div class="stack">
+            <div class="field"><span class="lbl">Main condition <b>*</b></span>
+              <div class="choices cards" role="radiogroup" aria-label="Main condition">
+                <label class="choice"><input type="radio" name="cond" value="Spinal cord injury" required><span><b>Spinal cord injury</b></span></label>
+                <label class="choice"><input type="radio" name="cond" value="Stroke"><span><b>Stroke</b></span></label>
+                <label class="choice"><input type="radio" name="cond" value="Brain injury"><span><b>Brain injury</b></span></label>
+                <label class="choice"><input type="radio" name="cond" value="Multiple sclerosis"><span><b>Multiple sclerosis</b></span></label>
+                <label class="choice"><input type="radio" name="cond" value="Orthopedic / sports injury"><span><b>Orthopedic / sports injury</b></span></label>
+                <label class="choice"><input type="radio" name="cond" value="Other / not sure"><span><b>Other / not sure</b><small>Tell us below</small></span></label>
+              </div>
+              <span class="err" id="condErr">Please choose the closest match.</span>
+            </div>
+            <div class="field"><label for="diag">Diagnosis in your own words <b>*</b></label><textarea class="in" id="diag" name="diag" placeholder="e.g. Left-side weakness after a stroke in March" required></textarea><span class="err">A short description helps us prepare.</span></div>
+            <div class="field focus"><span class="lbl">What would you like to work on? <span class="hint">(pick any)</span></span>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="focus" value="Re-train walking pattern"><span>Re-train walking pattern</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Weight shifting & balance"><span>Weight shifting &amp; balance</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Step initiation on weak side"><span>Step initiation on weak side</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Joint stabilization"><span>Joint stabilization</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Weight-bearing after injury"><span>Weight-bearing after injury</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Walking posture & strain"><span>Walking posture &amp; strain</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Weight-supported walking"><span>Weight-supported walking</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Stimulate partially working muscles"><span>Stimulate partially working muscles</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Spinal reflex pathways"><span>Spinal reflex pathways</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Strengthen weak muscles"><span>Strengthen weak muscles</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Prevent muscle atrophy"><span>Prevent muscle atrophy</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Retrain nervous system"><span>Retrain nervous system</span></label>
+                <label class="choice"><input type="checkbox" name="focus" value="Posture & walking balance"><span>Posture &amp; walking balance</span></label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- STEP 3 -->
+        <fieldset class="step" data-step="2">
+          <h2>When &amp; where</h2>
+          <p>Pick what suits you. We'll confirm the exact time on the phone.</p>
+          <div class="stack">
+            <div class="field"><span class="lbl">Where would you like the trial?</span>
+              <div class="choices cards" role="radiogroup" aria-label="Location">
+                <label class="choice"><input type="radio" name="loc" value="Our clinic" checked><span><b>Our clinic</b><small>Visit a STRYDEX site <em class="ph">Address</em></small></span></label>
+                <label class="choice"><input type="radio" name="loc" value="Your hospital"><span><b>Your hospital</b><small>Where you already get therapy</small></span></label>
+                <label class="choice"><input type="radio" name="loc" value="Home visit"><span><b>Home visit</b><small>We come to you</small></span></label>
+                <label class="choice"><input type="radio" name="loc" value="Virtual consultation"><span><b>Virtual consultation</b><small>Talk to us online first</small></span></label>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="country">Country <b>*</b></label>
+                <select class="in" id="country" name="country" required><option value="">Select…</option><option>Pakistan</option><option>United Kingdom</option><option disabled>──────────</option><option>Australia</option><option>Canada</option><option>China</option><option>Denmark</option><option>France</option><option>Germany</option><option>India</option><option>Italy</option><option>Japan</option><option>Netherlands</option><option>Norway</option><option>Saudi Arabia</option><option>Singapore</option><option>South Korea</option><option>Spain</option><option>Sweden</option><option>Turkey</option><option>UAE</option><option>United States</option><option>Other</option></select><span class="err">Please choose a country.</span></div>
+              <div class="field"><label for="city">City <b>*</b></label><input class="in" id="city" name="city" autocomplete="address-level2" required><span class="err">Please enter a city.</span></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label for="date">Preferred date <b>*</b></label><input class="in" id="date" name="date" type="date" required><span class="err">Please pick a date.</span></div>
+              <div class="field"><span class="lbl">Preferred time <b>*</b></span>
+                <div class="choices" role="radiogroup" aria-label="Preferred time">
+                  <label class="choice"><input type="radio" name="time" value="Morning" checked><span>Morning</span></label>
+                  <label class="choice"><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
+                  <label class="choice"><input type="radio" name="time" value="Evening"><span>Evening</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="field"><label for="needs">Anything else we should know?</label><textarea class="in" id="needs" name="needs" placeholder="Mobility aids, accessibility needs, a carer joining you…"></textarea></div>
+            <div class="field" id="consentF"><label class="consent"><input type="checkbox" id="consent" required><span>I agree that STRYDEX may use these details to arrange my trial, as described in the <a href="#">Privacy Policy</a>. <em class="ph">Q3</em></span></label><span class="err">Please agree so we can contact you.</span></div>
+          </div>
+        </fieldset>
+
+        <div class="nav-row" id="navRow">
+          <span class="count mono" id="count">Step 1 of 3</span>
+          <div class="btns">
+            <button type="button" class="btn btn-ghost" id="back" hidden>← Back</button>
+            <button type="submit" class="btn btn-primary" id="next">Continue <span class="arr">→</span></button>
+          </div>
+        </div>
+      </form>
+
+      <div class="done-panel" id="done" tabindex="-1" aria-live="polite">
+        <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+        <h2>You're booked in for a call</h2>
+        <p>Thank you. We'll phone you within 24 hours to confirm your free trial.</p>
+        <div class="summary" id="summary"></div>
+        <a href="index.html" class="btn btn-ghost">Back to home</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="https://www.strydex.tech/assets/Strydex2-DXC6-aC2.webp" alt="STRYDEX">
+    <nav aria-label="Footer"><a href="clinics.html">For Clinics</a><a href="#">Investors</a><a href="#">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
+    <span>© 2026 STRYDEX Robotics</span>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const steps=[...document.querySelectorAll('.step')],marks=[...document.querySelectorAll('.stepper li')];
+let at=0;
+function show(n){
+  at=n;
+  steps.forEach((s,i)=>s.classList.toggle('on',i===n));
+  marks.forEach((m,i)=>{m.classList.toggle('done',i<n);m.classList.toggle('now',i===n);m.toggleAttribute('aria-current',i===n)});
+  $('back').hidden=n===0;
+  $('count').textContent=`Step ${n+1} of 3`;
+  $('next').innerHTML=n===2?'Book my free trial <span class="arr">→</span>':'Continue <span class="arr">→</span>';
+  const f=steps[n].querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea')||steps[n].querySelector('input');
+  if(document.activeElement!==document.body)f&&f.focus({preventScroll:true});
+  $('form').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function valid(n){
+  let ok=true,first=null;
+  steps[n].querySelectorAll('[required]').forEach(el=>{
+    const f=el.closest('.field');let good;
+    if(el.type==='radio')good=!!steps[n].querySelector(`input[name="${el.name}"]:checked`);
+    else if(el.type==='checkbox')good=el.checked;
+    else good=el.value.trim()!=='';
+    f.classList.toggle('bad',!good);el.setAttribute('aria-invalid',!good);
+    if(!good){ok=false;first=first||el}
+  });
+  if(first)first.focus();
+  return ok;
+}
+document.querySelectorAll('#trial .in,#trial input').forEach(el=>el.addEventListener('input',()=>el.closest('.field')?.classList.remove('bad')));
+$('trial').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!valid(at))return;
+  if(at<2)return show(at+1);
+  const d=new FormData($('trial'));
+  const rows=[['Patient',d.get('name')],['Phone',d.get('phone')],['Condition',d.get('cond')],['Where',d.get('loc')],['Date',d.get('date')+' · '+d.get('time')],['City',d.get('city')+', '+d.get('country')]];
+  $('summary').innerHTML=rows.map(([k,v])=>`<div><small>${k}</small><b></b></div>`).join('');
+  [...$('summary').querySelectorAll('b')].forEach((b,i)=>b.textContent=rows[i][1]);
+  $('trial').hidden=true;document.querySelector('.stepper').hidden=true;
+  $('done').classList.add('on');$('done').focus();
+});
+$('back').addEventListener('click',()=>show(at-1));
+$('date').min=new Date().toISOString().slice(0,10);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('shown')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

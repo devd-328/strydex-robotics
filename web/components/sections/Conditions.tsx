@@ -34,7 +34,7 @@ export function Conditions() {
         </Reveal>
         <Stagger className="conds">
           {CONDITIONS.map((c) => (
-            <motion.a key={c.name} href="#start" className="card" variants={item} whileHover={{ y: -4 }} onPointerMove={glow}>
+            <motion.a key={c.name} href="/trial" className="card" variants={item} whileHover={{ y: -4 }} onPointerMove={glow}>
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{c.icon}</svg>
               <h3>{c.name}</h3>
               <p>{c.body}</p>
