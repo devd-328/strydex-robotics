@@ -5,12 +5,31 @@ export const IMG = {
   exo: "https://www.strydex.tech/assets/real_exo-CnDejjFI.webp",
 };
 
+// In page order. `joint` = which exoskeleton joint lights up in the full-screen menu.
 export const NAV = [
-  { href: "#product", label: "Product" },
-  { href: "#conditions", label: "Conditions" },
-  { href: "#clinics", label: "For Clinics" },
-  { href: "#story", label: "Our Story" },
-  { href: "#recovery", label: "Recovery" },
+  { id: "product", label: "Product", joint: "AI_CORE" },
+  { id: "recovery", label: "Recovery", joint: "KNEE_ACTUATOR" },
+  { id: "conditions", label: "Conditions", joint: "HIP_ACTUATOR" },
+  { id: "story", label: "Our Story", joint: "FULL_SYSTEM" },
+  { id: "clinics", label: "For Clinics", joint: "FOOT_SENSORS" },
+] as const;
+
+// Every section the navbar readout can report, in page order.
+export const READOUT = [
+  { id: "top", name: "Home" },
+  { id: "product", name: "Product tour" },
+  { id: "recovery", name: "Recovery" },
+  { id: "conditions", name: "Conditions" },
+  { id: "story", name: "Our story" },
+  { id: "clinics", name: "For clinics" },
+  { id: "start", name: "Get started" },
+];
+
+export const JOINTS = [
+  { name: "AI_CORE", left: "50%", top: "10%" },
+  { name: "HIP_ACTUATOR", left: "30%", top: "28%" },
+  { name: "KNEE_ACTUATOR", left: "33%", top: "58%" },
+  { name: "FOOT_SENSORS", left: "62%", top: "90%" },
 ];
 
 export const CONTACT = {

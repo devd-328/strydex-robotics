@@ -19,14 +19,14 @@ Or use the `web` launch config in `.claude/launch.json`.
 | `app/globals.css` | The whole design system (tokens at the top match `brain/02-design-system.md`) |
 | `app/page.tsx` | Homepage section order |
 | `components/motion.tsx` | `Reveal`, `Stagger` + `item`, `Magnetic` animation helpers |
-| `components/Header.tsx` | Dark glass header + animated mobile menu |
+| `components/Header.tsx` | "Island" HUD navbar (collapse on scroll, live section readout, bracket target, gait-wave progress, bottom dock on phones) + full-screen exoskeleton menu (D16) |
 | `components/GaitTrace.tsx` | Scroll-linked gait line on the left edge |
 | `components/sections/*` | One file per homepage section |
 | `components/sections/GaitHud.tsx` | Hero "live gait analysis" HUD (SVG) |
 | `components/three/ExoScene.tsx` | 3D walking exoskeleton (React Three Fiber), lazy-loaded |
 | `lib/gait.ts` | Shared gait curves + recovery parameters (used by the HUD and the 3D scene) |
 | `lib/figure2d.ts` | 2D SVG stick figure for the HUD |
-| `lib/content.ts` | Image URLs, nav, contact details |
+| `lib/content.ts` | Image URLs, nav (with menu joints), section readout names, contact details |
 
 ## Done
 - [x] 2026-12-04: Audited the live site → [03-audit-and-proposal.md](03-audit-and-proposal.md)
@@ -35,6 +35,7 @@ Or use the `web` launch config in `.claude/launch.json`.
 - [x] 2026-12-08: Set up the `brain/` folder
 - [x] 2026-12-08: Next.js homepage with Motion animations and a 3D walking exoskeleton
 - [x] 2026-12-08: Working mobile menu (it was a known issue in the mockup)
+- [x] 2026-12-08: Navbar approved by the client and built into `web/` (D16)
 
 ## Next
 - [ ] Get answers to Q3 (legal pages), Q15 (copy images in), Q16 (newsletter), Q17 (hosting)
@@ -55,3 +56,5 @@ Or use the `web` launch config in `.claude/launch.json`.
 |---|---|
 | 2026-12-04 | Audit, mockup v1, added the top 3 features |
 | 2026-12-08 | Brain folder; Next.js build of the homepage with Motion + 3D |
+| 2026-12-08 | Navbar concept mockup ("island" HUD bar + exoskeleton menu) |
+| 2026-12-08 | Navbar approved and built into `web/`. Two changes from the mockup: hover-expand starts only from the logo/readout, so the menu button doesn't move under the cursor, and the hidden layer is taken out of the tab order |

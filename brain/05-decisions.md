@@ -5,6 +5,7 @@ Only ✅ items are locked. Build nothing that depends on a 🟡 item without fla
 
 | # | Date | Decision | Status | Notes |
 |---|---|---|---|---|
+| D16 | 2026-12-08 | New navbar: a floating **"island" HUD bar** that collapses on scroll into a live section readout ("03 · Recovery · Week 04"), expands on hover, uses HUD brackets to mark the active link and a gait wave as scroll progress. On phones it docks at the bottom. The menu button opens a full-screen **exoskeleton menu** where each link lights up a joint | ✅ | Approved 2026-12-08 ("Approved as it is amazing") and built in `web/components/Header.tsx`. Mockup: `design/navbar.html`. Hover-expand starts only from the logo/readout so the menu button stays put |
 | D15 | 2026-12-08 | Add a **3D walking exoskeleton** (three.js / React Three Fiber) to "Recovery in motion", replacing the 2D SVG walker. Drag-to-rotate on desktop, slow camera drift on touch screens | ✅ | Client asked for "3D animations". Built from simple shapes (no product 3D model exists yet). Loads only when the section is reached |
 | D14 | 2026-12-08 | Motion library: **Motion** (`motion/react`) for scroll reveals, staggered cards, gauge fills, magnetic buttons, mobile menu, word-by-word quote, scroll-linked gait trace | ✅ | Client asked for "motion graphics and animations" |
 | D13 | 2026-12-08 | Production stack: **Next.js 15 (App Router, TypeScript)** in `web/`, plain global CSS (ported from the mockup), `next/font` for fonts | ✅ | Client: "start creating website with next.js". Answers D1 |
