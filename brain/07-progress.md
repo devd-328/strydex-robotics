@@ -1,7 +1,7 @@
 # Progress
 
 ## Status
-**Phase 1: homepage built in Next.js** (`web/`). It builds, lints and type-checks clean, and was checked at 1440px and 375px with no console errors. It isn't deployed or committed yet.
+**Phase 1: homepage built in Next.js** (`web/`). It builds, lints and type-checks clean, and was checked at 1440px and 375px with no console errors. It's committed and pushed to the `strydex-redesign` branch on GitHub (no pull request yet; the client will open it). It isn't deployed yet.
 
 ## How to run
 ```
@@ -57,3 +57,4 @@ Or use the `web` launch config in `.claude/launch.json`.
 | 2026-12-08 | Navbar concept mockup ("island" HUD bar + exoskeleton menu) |
 | 2026-12-08 | Navbar approved and built into `web/`. Two changes from the mockup: hover-expand starts only from the logo/readout, so the menu button doesn't move under the cursor, and the hidden layer is taken out of the tab order |
 | 2026-12-08 | Small fixes: the hero HUD is pinned to the right edge of the screen so it no longer covers the exoskeleton on wide screens; product tour and menu joint markers re-measured on the full-size photo (shared `JOINTS` in `lib/content.ts`). AI_CORE's real location on the device is unconfirmed |
+| 2026-12-08 | Work branch renamed from `claude/strydex-website-redesign-6cf899` to `strydex-redesign` (old branch deleted on GitHub). New Claude sessions now name their branches `strydex/<task>` |
