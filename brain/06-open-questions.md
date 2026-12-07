@@ -5,8 +5,6 @@ Everything the site needs from the client. In the mockup, each one is marked wit
 ## Blocking the build
 | # | Question | Where it's used |
 |---|---|---|
-| Q1 | Approve the homepage design? | Whole homepage (D6) |
-| Q2 | Production tech: React + Vite (same as the live site) or something else? | Build setup (D1) |
 | Q3 | Who writes the Privacy Policy, Terms and Cookies text? These must exist before launch because the trial form collects health data. | /privacy, /terms, /cookies |
 
 ## Content needed
@@ -23,6 +21,12 @@ Everything the site needs from the client. In the mockup, each one is marked wit
 | Q12 | Real **social media** profile links (the live site's icons all point to `#`) | Footer |
 | Q13 | 3D model (.glb), product renders, or a consented patient video, for future "wow" upgrades | Hero, product tour |
 | Q14 | Do the "Pilots in Pakistan & UK" and "Now booking free trials" claims hold true today? | Hero chip, proof strip |
+| Q15 | OK to copy the 3 brand images (logo, hero photo, exoskeleton cut-out) from strydex.tech into `web/public/`? Today they're loaded from the live site. | Whole site |
+| Q16 | Which tool should the newsletter form send to (Mailchimp, Brevo, a sheet…)? It only shows a thank-you message right now. | Footer |
+| Q17 | Hosting: Vercel (with root directory `web/`), or somewhere else? | Deployment |
 
 ## Answered
-_None yet._
+| # | Question | Answer | Date |
+|---|---|---|---|
+| Q1 | Approve the homepage design? | Yes: "start creating website" | 2026-12-08 |
+| Q2 | Production tech? | Next.js | 2026-12-08 |

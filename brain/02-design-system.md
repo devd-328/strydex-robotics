@@ -1,8 +1,8 @@
 # Design System: "Engineered Motion"
 
 > These are the **rules we build with**. They were derived from the extracted spec in [reference/strydex-design-extracted.md](reference/strydex-design-extracted.md), cleaned up and made consistent. Where this file and the reference disagree, **this file wins**.
-> Status: **proposed, pending client approval** (see [05-decisions.md](05-decisions.md)).
-> The live implementation is the `:root` block at the top of [`design/index.html`](../design/index.html).
+> Status: **approved 2026-12-08** (see [05-decisions.md](05-decisions.md)).
+> The live implementation is the `:root` block at the top of [`web/app/globals.css`](../web/app/globals.css).
 
 ## Feeling
 A first step again: precise, smooth, assisted. It's dark and calm, with teal as the signal of energy. Motion should feel like the product moves: engineered, never bouncy or flashy.
@@ -68,7 +68,7 @@ The old asymmetric `0 6px 6px 0` radius is dropped.
   1. Gait trace line drawing down the left edge with scroll (≥1100px).
   2. Hero "Live gait analysis" HUD: a walking figure, joint angles and scrolling curves, labelled ILLUSTRATIVE.
   3. Product tour: a sticky exoskeleton with hotspots that light up per step.
-  4. "Recovery in motion": a scroll-driven walker whose assistance fades from week 1 to week 8.
+  4. "Recovery in motion": a scroll-driven **3D** walker in an exoskeleton (React Three Fiber) whose assist rings fade from week 1 to week 8. Drag to rotate on desktop.
   5. Cursor-following glow on condition cards.
 
 ## Components (see the mockup for the reference implementation)

@@ -5,18 +5,21 @@ Only ✅ items are locked. Build nothing that depends on a 🟡 item without fla
 
 | # | Date | Decision | Status | Notes |
 |---|---|---|---|---|
+| D15 | 2026-12-08 | Add a **3D walking exoskeleton** (three.js / React Three Fiber) to "Recovery in motion", replacing the 2D SVG walker. Drag-to-rotate on desktop, slow camera drift on touch screens | ✅ | Client asked for "3D animations". Built from simple shapes (no product 3D model exists yet). Loads only when the section is reached |
+| D14 | 2026-12-08 | Motion library: **Motion** (`motion/react`) for scroll reveals, staggered cards, gauge fills, magnetic buttons, mobile menu, word-by-word quote, scroll-linked gait trace | ✅ | Client asked for "motion graphics and animations" |
+| D13 | 2026-12-08 | Production stack: **Next.js 15 (App Router, TypeScript)** in `web/`, plain global CSS (ported from the mockup), `next/font` for fonts | ✅ | Client: "start creating website with next.js". Answers D1 |
 | D12 | 2026-12-08 | Created `brain/` as the single source of truth for the project | ✅ | Requested by the client |
 | D11 | 2026-12-04 | Add the clinic revenue calculator (For Clinics section) | ✅ | Client said "Add top 3". Uses PKR 2,000–3,500 and a 4-month ramp-up. Sessions per patient (8) is a guess |
 | D10 | 2026-12-04 | Add the scroll-driven "Recovery in motion" walker (week 1 → 8) | ✅ | Client said "Add top 3". Labelled illustrative |
 | D9 | 2026-12-04 | Add the hero "Live gait analysis" HUD | ✅ | Client said "Add top 3". Hidden below 1100px. Labelled illustrative |
 | D8 | 2026-12-04 | Workflow: every page or feature gets a **static design for approval before building** | ✅ | The client's standing rule |
 | D7 | 2026-12-04 | Homepage section order as in [04-sitemap-and-content.md](04-sitemap-and-content.md) | 🟡 | Mockup at `design/index.html` |
-| D6 | 2026-12-04 | Overall homepage design ("Engineered Motion" mockup) | 🟡 | **Waiting on client approval** before the real build |
+| D6 | 2026-12-04 | Overall homepage design ("Engineered Motion" mockup) | ✅ | Approved 2026-12-08 when the client asked to start building |
 | D5 | 2026-12-04 | Phase 1 scope = homepage only, then inner pages | 🟡 | My default; the client hasn't confirmed |
 | D4 | 2026-12-04 | Fonts: Poppins + DM Sans (+ JetBrains Mono for numbers); drop Lato, Inter, ProstoOne | 🟡 | My default |
 | D3 | 2026-12-04 | Header switches from near-white to dark glass | 🟡 | My default |
 | D2 | 2026-12-04 | Mockup built as a single static HTML file (no framework) | ✅ | For approval only; it isn't the production build |
-| D1 | 2026-12-04 | Tech for the production build (keep React + Vite like the live site, or something else) | 🟡 | **Open.** Decide before the build starts |
+| D1 | 2026-12-04 | Tech for the production build | ✅ | Decided 2026-12-08: Next.js (see D13) |
 
 ## How to add a decision
 Add a new row at the top with the next number, today's date, what was decided, and its status. When the client approves or rejects a 🟡 item, change its status in place and add the date in Notes.
