@@ -46,8 +46,6 @@ Or use the `web` launch config in `.claude/launch.json`.
 
 ## Known issues
 - Images load from strydex.tech (Q15).
-- The product tour hotspot positions are approximate.
-- On wide screens the hero HUD covers part of the patient's knee.
 - The newsletter form doesn't send anywhere yet.
 - The Next.js dev indicator (the "N" button, bottom-left) only shows in dev, not in production.
 
@@ -58,3 +56,4 @@ Or use the `web` launch config in `.claude/launch.json`.
 | 2026-12-08 | Brain folder; Next.js build of the homepage with Motion + 3D |
 | 2026-12-08 | Navbar concept mockup ("island" HUD bar + exoskeleton menu) |
 | 2026-12-08 | Navbar approved and built into `web/`. Two changes from the mockup: hover-expand starts only from the logo/readout, so the menu button doesn't move under the cursor, and the hidden layer is taken out of the tab order |
+| 2026-12-08 | Small fixes: the hero HUD is pinned to the right edge of the screen so it no longer covers the exoskeleton on wide screens; product tour and menu joint markers re-measured on the full-size photo (shared `JOINTS` in `lib/content.ts`). AI_CORE's real location on the device is unconfirmed |

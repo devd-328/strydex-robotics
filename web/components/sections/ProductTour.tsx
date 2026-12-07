@@ -2,15 +2,8 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { IMG } from "@/lib/content";
+import { IMG, JOINTS } from "@/lib/content";
 import { Reveal } from "../motion";
-
-const HOTSPOTS = [
-  { label: "AI_CORE", left: "50%", top: "10%" },
-  { label: "HIP_ACTUATOR", left: "30%", top: "28%" },
-  { label: "KNEE_ACTUATOR", left: "33%", top: "58%" },
-  { label: "FOOT_SENSORS", left: "62%", top: "90%" },
-];
 
 const STEPS = [
   { tag: "INTELLIGENCE", title: "An AI gait engine that learns the patient", body: "Onboard sensors read the patient's intent and movement many times a second, and the model adjusts assistance so it supports the step without taking it over.", spec: ["Sensor rate", "Latency"] },
@@ -47,9 +40,9 @@ export function ProductTour() {
             <div className="ring" />
             <motion.div className="exo" initial={{ opacity: 0, scale: 0.92 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}>
               <Image src={IMG.exo} alt="The STRYDER-R lower-limb exoskeleton" fill sizes="(max-width: 900px) 60vw, 40vw" />
-              {HOTSPOTS.map((h, i) => (
-                <i key={h.label} className={`hs${active === i ? " on" : ""}`} style={{ left: h.left, top: h.top }}>
-                  <span className="hs-label">{h.label}</span>
+              {JOINTS.map((h, i) => (
+                <i key={h.name} className={`hs${active === i ? " on" : ""}`} style={{ left: h.left, top: h.top }}>
+                  <span className="hs-label">{h.name}</span>
                 </i>
               ))}
             </motion.div>
