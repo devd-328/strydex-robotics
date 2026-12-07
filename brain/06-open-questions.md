@@ -24,6 +24,7 @@ Everything the site needs from the client. In the mockup, each one is marked wit
 | Q15 | OK to copy the 3 brand images (logo, hero photo, exoskeleton cut-out) from strydex.tech into `web/public/`? Today they're loaded from the live site. | Whole site |
 | Q16 | Which tool should the newsletter form send to (Mailchimp, Brevo, a sheet…)? It only shows a thank-you message right now. | Footer |
 | Q17 | Hosting: Vercel (with root directory `web/`), or somewhere else? | Deployment |
+| Q18 | Where on STRYDER-R does the AI/control unit actually sit? The AI_CORE marker is on the belt for now, which is a guess. | Product tour, menu |
 
 ## Answered
 | # | Question | Answer | Date |

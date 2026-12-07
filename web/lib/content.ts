@@ -25,11 +25,12 @@ export const READOUT = [
   { id: "start", name: "Get started" },
 ];
 
+// Positions (% of real_exo image) measured on the full-size photo. Used by the product tour and the menu.
 export const JOINTS = [
-  { name: "AI_CORE", left: "50%", top: "10%" },
-  { name: "HIP_ACTUATOR", left: "30%", top: "28%" },
-  { name: "KNEE_ACTUATOR", left: "33%", top: "58%" },
-  { name: "FOOT_SENSORS", left: "62%", top: "90%" },
+  { name: "AI_CORE", left: "51%", top: "11%" },
+  { name: "HIP_ACTUATOR", left: "28%", top: "28%" },
+  { name: "KNEE_ACTUATOR", left: "40%", top: "59%" },
+  { name: "FOOT_SENSORS", left: "56%", top: "89%" },
 ];
 
 export const CONTACT = {
