@@ -1,0 +1,22 @@
+# Decision Log
+
+Newest first. Status is one of: ✅ approved by the client · 🟡 proposed, waiting on the client · ❌ rejected.
+Only ✅ items are locked. Build nothing that depends on a 🟡 item without flagging it.
+
+| # | Date | Decision | Status | Notes |
+|---|---|---|---|---|
+| D12 | 2026-12-08 | Created `brain/` as the single source of truth for the project | ✅ | Requested by the client |
+| D11 | 2026-12-04 | Add the clinic revenue calculator (For Clinics section) | ✅ | Client said "Add top 3". Uses PKR 2,000–3,500 and a 4-month ramp-up. Sessions per patient (8) is a guess |
+| D10 | 2026-12-04 | Add the scroll-driven "Recovery in motion" walker (week 1 → 8) | ✅ | Client said "Add top 3". Labelled illustrative |
+| D9 | 2026-12-04 | Add the hero "Live gait analysis" HUD | ✅ | Client said "Add top 3". Hidden below 1100px. Labelled illustrative |
+| D8 | 2026-12-04 | Workflow: every page or feature gets a **static design for approval before building** | ✅ | The client's standing rule |
+| D7 | 2026-12-04 | Homepage section order as in [04-sitemap-and-content.md](04-sitemap-and-content.md) | 🟡 | Mockup at `design/index.html` |
+| D6 | 2026-12-04 | Overall homepage design ("Engineered Motion" mockup) | 🟡 | **Waiting on client approval** before the real build |
+| D5 | 2026-12-04 | Phase 1 scope = homepage only, then inner pages | 🟡 | My default; the client hasn't confirmed |
+| D4 | 2026-12-04 | Fonts: Poppins + DM Sans (+ JetBrains Mono for numbers); drop Lato, Inter, ProstoOne | 🟡 | My default |
+| D3 | 2026-12-04 | Header switches from near-white to dark glass | 🟡 | My default |
+| D2 | 2026-12-04 | Mockup built as a single static HTML file (no framework) | ✅ | For approval only; it isn't the production build |
+| D1 | 2026-12-04 | Tech for the production build (keep React + Vite like the live site, or something else) | 🟡 | **Open.** Decide before the build starts |
+
+## How to add a decision
+Add a new row at the top with the next number, today's date, what was decided, and its status. When the client approves or rejects a 🟡 item, change its status in place and add the date in Notes.

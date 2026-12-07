@@ -1,0 +1,28 @@
+# Open Questions & Placeholders
+
+Everything the site needs from the client. In the mockup, each one is marked with a yellow dashed **`.ph`** tag. When one is answered, move it to **Answered** with the answer and the date.
+
+## Blocking the build
+| # | Question | Where it's used |
+|---|---|---|
+| Q1 | Approve the homepage design? | Whole homepage (D6) |
+| Q2 | Production tech: React + Vite (same as the live site) or something else? | Build setup (D1) |
+| Q3 | Who writes the Privacy Policy, Terms and Cookies text? These must exist before launch because the trial form collects health data. | /privacy, /terms, /cookies |
+
+## Content needed
+| # | Question | Where it's used |
+|---|---|---|
+| Q4 | Sources for **+50% walking assistance, −83% cost, 3× steps**, and for the **75%** in the meta description. Unsourced numbers get cut. | Impact section, meta description |
+| Q5 | Partner, clinic, hospital and accelerator **logos** (with permission to use them) | Proof strip |
+| Q6 | STRYDER-R **specs**: sensor rate, latency, hip and knee torque, range of motion, assist levels, weight, battery, metrics tracked | Product tour spec rows |
+| Q7 | **Founder photo** (ideally with an early prototype), and approval of the quote wording | Founder story |
+| Q8 | **Sessions per patient per month** (the calculator assumes 8) | Revenue calculator |
+| Q9 | **Partnership fee model**: what the clinic pays STRYDEX | Revenue calculator note |
+| Q10 | What is the unnamed "**sister platform** optimized for neuro-rehabilitation"? Is it a separate product? | Product section, sitemap |
+| Q11 | Correct **investment figures** (the live site shows $0 raised next to 3.8% funded, and a $520K goal next to $500K milestones). Keep the Investors page public, or put it behind "Request deck"? | /investors |
+| Q12 | Real **social media** profile links (the live site's icons all point to `#`) | Footer |
+| Q13 | 3D model (.glb), product renders, or a consented patient video, for future "wow" upgrades | Hero, product tour |
+| Q14 | Do the "Pilots in Pakistan & UK" and "Now booking free trials" claims hold true today? | Hero chip, proof strip |
+
+## Answered
+_None yet._
